@@ -1,6 +1,6 @@
 # package
 
-Use this package when code passes Swift package, product or target names around and must not confuse one kind of name for another. Start from `Package.Name`, `Product.Name` and `Target.Name`: each is a `Tagged` wrapper around `Swift.String`, tagged with its domain (`Package`, `Product`, `Target`).
+Use this package when code passes Swift package, product or target names around and must not confuse one kind of name for another. Start from `Package.Name`, `Package.Product.Name` and `Package.Target.Name`: each is a `Tagged` wrapper around `Swift.String`, tagged with its domain (`Package`, `Package.Product`, `Package.Target`).
 
 ## Laws
 

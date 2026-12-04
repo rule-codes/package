@@ -25,12 +25,12 @@ extension Package.Concept {
     }
 
     /// The concept a product's name claims: `File System` claims `filesystem`. No prefix is taken off.
-    public init(_ name: Product.Name) {
+    public init(_ name: Package.Product.Name) {
         self.init(spelling: name.underlying)
     }
 
     /// The concept a target's name claims: `File System` claims `filesystem`. No prefix is taken off.
-    public init(_ name: Target.Name) {
+    public init(_ name: Package.Target.Name) {
         self.init(spelling: name.underlying)
     }
 

@@ -1,20 +1,17 @@
 import Package
 
 #if SOURCE_PACKAGE
-    typealias Source = Package.Name
+    let source: Package.Name = "Same name"
 #elseif SOURCE_PRODUCT
-    typealias Source = Product.Name
+    let source: Package.Product.Name = "Same name"
 #else
-    typealias Source = Target.Name
+    let source: Package.Target.Name = "Same name"
 #endif
 
 #if DESTINATION_PACKAGE
-    typealias Destination = Package.Name
+    let destination: Package.Name = source
 #elseif DESTINATION_PRODUCT
-    typealias Destination = Product.Name
+    let destination: Package.Product.Name = source
 #else
-    typealias Destination = Target.Name
+    let destination: Package.Target.Name = source
 #endif
-
-let source: Source = "Same name"
-let destination: Destination = source

@@ -9,29 +9,29 @@ extension `Name domain Tests` {
         @Test(arguments: ["", "A name with spaces", "é", "quote\"and\\slash", "line\nbreak"])
         func `all name domains retain permissive strings through persistence`(text: String) throws {
             try roundTrip(Package.Name(_unchecked: text), text: text)
-            try roundTrip(Product.Name(_unchecked: text), text: text)
-            try roundTrip(Target.Name(_unchecked: text), text: text)
+            try roundTrip(Package.Product.Name(_unchecked: text), text: text)
+            try roundTrip(Package.Target.Name(_unchecked: text), text: text)
         }
 
         @Test func `all domains preserve string ordering and keyed collection behavior`() {
             checkOrderingAndKeys(Package.Name.self)
-            checkOrderingAndKeys(Product.Name.self)
-            checkOrderingAndKeys(Target.Name.self)
+            checkOrderingAndKeys(Package.Product.Name.self)
+            checkOrderingAndKeys(Package.Target.Name.self)
         }
 
         @Test func `equal strings in different domains remain distinct erased values`() {
             let package: Package.Name = "Same name"
-            let product: Product.Name = "Same name"
-            let target: Target.Name = "Same name"
+            let product: Package.Product.Name = "Same name"
+            let target: Package.Target.Name = "Same name"
             #expect(Set([AnyHashable(package), AnyHashable(product), AnyHashable(target)]).count == 3)
             #expect((package as Any) is Package.Name)
-            #expect(!((package as Any) is Product.Name))
-            #expect(!((package as Any) is Target.Name))
+            #expect(!((package as Any) is Package.Product.Name))
+            #expect(!((package as Any) is Package.Target.Name))
         }
 
         @Test func `each name domain can cross an actor boundary without changing its value`() async {
             let receiver = Receiver()
-            let values: (Package.Name, Product.Name, Target.Name) = ("Package name", "Product name", "Target name")
+            let values: (Package.Name, Package.Product.Name, Package.Target.Name) = ("Package name", "Product name", "Target name")
             let received = await receiver.receive(values)
             #expect(received.0 == values.0)
             #expect(received.1 == values.1)
@@ -65,9 +65,9 @@ extension `Name domain Tests` {
 
         private actor Receiver {
             func receive(
-                _ values: (Package.Name, Product.Name, Target.Name)
+                _ values: (Package.Name, Package.Product.Name, Package.Target.Name)
             )
-                -> (Package.Name, Product.Name, Target.Name)
+                -> (Package.Name, Package.Product.Name, Package.Target.Name)
             { values }
         }
     }
