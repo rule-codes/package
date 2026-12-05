@@ -15,7 +15,7 @@ let package = Package(
         .library(name: "Package", targets: ["Package"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/diagnostic", branch: "main"),
+        .package(url: "https://github.com/rule-codes/compiler", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/tagged",
             branch: "main"
@@ -33,7 +33,7 @@ let package = Package(
             name: "Package Tests",
             dependencies: [
                 .target(name: "Package"),
-                .product(name: "Diagnostic Test Support", package: "diagnostic"),
+                .product(name: "Compiler Test Support", package: "compiler"),
             ],
             path: "Tests/Package Tests",
             resources: [.copy("Name domains.swift")]
