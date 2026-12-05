@@ -1,4 +1,5 @@
 #if os(macOS)
+    import Diagnostic_Test_Support
     import Foundation
     import Testing
 
@@ -17,42 +18,26 @@
                 source: Domain,
                 destination: Domain
             ) throws {
-                var products = Bundle.module.bundleURL
-                while !FileManager.default.fileExists(
-                    atPath: products.appendingPathComponent("Package.swiftmodule").path
-                ) {
-                    let parent = products.deletingLastPathComponent()
-                    products = try #require(parent != products ? parent : nil)
-                }
+                let products = try Compiler.Products(holding: "Package", above: Bundle.module)
                 let fixture = try #require(Bundle.module.resourceURL)
                     .appendingPathComponent("Name domains.swift")
-                let process = Process()
-                let errors = Pipe()
-                process.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
-                process.arguments = [
-                    "swiftc", "-typecheck", "-swift-version", "6",
-                    "-enable-experimental-feature", "Lifetimes",
-                    "-module-name", "PackageDomainClient", "-I", products.path,
-                    "-D", "SOURCE_\(source.rawValue)",
-                    "-D", "DESTINATION_\(destination.rawValue)", fixture.path,
-                ]
-                process.standardError = errors
-                try process.run()
-                let watchdog = DispatchWorkItem { if process.isRunning { process.terminate() } }
-                DispatchQueue.global().asyncAfter(deadline: .now() + 60, execute: watchdog)
-                defer { watchdog.cancel() }
-                let diagnostic = String(
-                    decoding: errors.fileHandleForReading.readDataToEndOfFile(),
-                    as: UTF8.self
+                let run = try Compiler.run(
+                    [
+                        "-typecheck", "-swift-version", "6",
+                        "-enable-experimental-feature", "Lifetimes",
+                        "-module-name", "PackageDomainClient",
+                    ] + products.search + [
+                        "-D", "SOURCE_\(source.rawValue)",
+                        "-D", "DESTINATION_\(destination.rawValue)", fixture.path,
+                    ],
+                    timeout: .seconds(60)
                 )
-                process.waitUntilExit()
-                #expect(process.terminationReason == .exit, "\(diagnostic)")
-                #expect((process.terminationStatus == 0) == (source == destination), "\(diagnostic)")
+                #expect(run.succeeded == (source == destination) && !run.signalled, "\(run.output)")
                 if source != destination {
-                    #expect(diagnostic.contains("cannot assign value of type"), "\(diagnostic)")
-                    #expect(diagnostic.contains("arguments to generic parameter 'Tag'"), "\(diagnostic)")
+                    #expect(run.output.contains("cannot assign value of type"), "\(run.output)")
+                    #expect(run.output.contains("arguments to generic parameter 'Tag'"), "\(run.output)")
                 }
-                #expect(!diagnostic.contains("no such module"), "\(diagnostic)")
+                #expect(run.resolved, "\(run.output)")
             }
         }
     }
