@@ -19,7 +19,7 @@ let package = Package(
         .package(
             url: "https://github.com/rule-codes/tagged",
             branch: "main"
-        )
+        ),
     ],
     targets: [
         .target(
