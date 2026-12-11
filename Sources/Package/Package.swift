@@ -1,4 +1,4 @@
-public enum Package: Swift.Sendable {}
+@frozen public enum Package: Swift.Sendable {}
 
 extension Package {
 

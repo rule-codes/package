@@ -1,6 +1,6 @@
 extension Package {
 
-    public enum Target: Swift.Sendable {}
+    @frozen public enum Target: Swift.Sendable {}
 }
 
 extension Package.Target {
