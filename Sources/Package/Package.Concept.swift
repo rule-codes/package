@@ -21,8 +21,15 @@ extension Package.Concept {
         self.init(spelling: name.underlying)
     }
 
+    @inlinable
     public init(type path: some Swift.Sequence<some Swift.StringProtocol>) {
-        self.init(text: path.reduce(into: "") { $0 += Self(spelling: $1).text })
+        var text = ""
+        for spelling in path {
+            for character in spelling.lowercased() where character.isLetter || character.isNumber {
+                text.append(character)
+            }
+        }
+        self.text = text
     }
 
     private init(spelling: some Swift.StringProtocol) {
