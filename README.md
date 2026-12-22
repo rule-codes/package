@@ -4,6 +4,13 @@ Use this package when code passes Swift package, product or target names around 
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/package", branch: "main")`
+- `.product(name: "Package", package: "package")`
+
 ## Products
 
 - `Package` (library)
@@ -27,5 +34,3 @@ Class: atom.
 - `Package.Product.Name` (typealias)
 - `Package.Target` (enum)
 - `Package.Target.Name` (typealias)
-- `Product` (typealias)
-- `Target` (typealias)
