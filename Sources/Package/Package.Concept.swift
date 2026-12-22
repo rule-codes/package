@@ -1,6 +1,6 @@
 extension Package {
 
-    @frozen public struct Concept: Swift.Sendable, Swift.Hashable {
+    @frozen public struct Concept: Swift.Hashable {
 
         public let text: Swift.String
     }
@@ -10,7 +10,7 @@ extension Package.Concept {
 
     public init(_ name: Package.Name) {
         let spelling = name.underlying
-        self.init(spelling: spelling.hasPrefix("swift-") ? spelling.dropFirst("swift-".count) : spelling[...])
+        self.init(spelling: spelling.hasPrefix("swift-") ? spelling.dropFirst("swift-".count) : Swift.Substring(spelling))
     }
 
     public init(_ name: Package.Product.Name) {
