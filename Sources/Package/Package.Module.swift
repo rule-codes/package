@@ -1,6 +1,6 @@
 extension Package {
 
-    @frozen public struct Module: Swift.Hashable, Swift.Sendable {
+    @frozen public struct Module: Swift.Hashable {
 
         public let name: Swift.String
     }
