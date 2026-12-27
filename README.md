@@ -11,6 +11,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.package(url: "https://github.com/rule-codes/package", branch: "main")`
 - `.product(name: "Package", package: "package")`
 
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
+
 ## Products
 
 - `Package` (library)
@@ -29,6 +33,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `Package` (enum)
 - `Package.Concept` (struct)
+- `Package.Module` (struct)
 - `Package.Name` (typealias)
 - `Package.Product` (enum)
 - `Package.Product.Name` (typealias)
