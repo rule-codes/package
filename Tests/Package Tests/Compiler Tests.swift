@@ -6,7 +6,7 @@
     enum `Compiler Tests` {}
 
     extension `Compiler Tests` {
-        @Suite(.serialized) struct `The compiler preserves package name domains` {
+        @Suite struct `The compiler preserves package name domains` {
             enum Domain: String, CaseIterable, Sendable {
                 case package = "PACKAGE"
                 case product = "PRODUCT"
