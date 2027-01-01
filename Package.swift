@@ -20,6 +20,7 @@ let package = Package(
             url: "https://github.com/rule-codes/tagged",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -34,6 +35,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Package"),
                 .product(name: "Compiler Test Support", package: "compiler"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             path: "Tests/Package Tests",
             resources: [.copy("Name domains.swift")]

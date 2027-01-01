@@ -1,5 +1,6 @@
 import Foundation
 import Package
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 enum `Name domain Tests` {}
@@ -29,7 +30,7 @@ extension `Name domain Tests` {
             #expect(!((package as Any) is Package.Target.Name))
         }
 
-        @Test(.timeLimit(.minutes(1))) func `each name domain can cross an actor boundary without changing its value`() async {
+        @Test(.hang) func `each name domain can cross an actor boundary without changing its value`() async {
             let receiver = Receiver()
             let values: (Package.Name, Package.Product.Name, Package.Target.Name) = ("Package name", "Product name", "Target name")
             let received = await receiver.receive(values)
